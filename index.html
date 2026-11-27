@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Anniversary Didi & Vena</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: white;
+    overflow-x: hidden;
+    background: url("bg.png") center center / cover fixed no-repeat;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    text-align: center;
+    padding: 20px 12px;
+    overflow: hidden;
+}
+
+.page.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+h1 {
+    font-size: clamp(28px, 6vw, 48px);
+    text-shadow: 0 2px 10px #7b365c;
+    margin-bottom: 20px;
+}
+
+/* TRANSPARENT STYLISH BUTTONS */
+
+button {
+    border: 1.5px solid rgba(255,255,255,0.95);
+    background: transparent;
+    color: white;
+    padding: 13px 32px;
+    border-radius: 50px;
+    font-size: 19px;
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 20px;
+
+    box-shadow:
+        0 0 10px rgba(255,255,255,0.35),
+        inset 0 0 10px rgba(255,255,255,0.10);
+
+    text-shadow: 0 0 8px white;
+    transition: all 0.4s ease;
+}
+
+button:hover {
+    background: rgba(255,255,255,0.12);
+    box-shadow:
+        0 0 18px rgba(255,255,255,0.8),
+        inset 0 0 15px rgba(255,255,255,0.2);
+    transform: scale(1.08);
+}
+
+/* PAGE 1 - FLOWERS AND ENVELOPE */
+
+#page1 {
+    position: relative;
+}
+
+.flower {
+    position: absolute;
+    width: 65%;
+    max-width: 650px;
+    height: 75vh;
+    object-fit: contain;
+    top: 5%;
+    opacity: 0;
+    z-index: 1;
+}
+
+.leftFlower {
+    left: -8%;
+    animation: leftFlowerIn 2s ease forwards;
+}
+
+.rightFlower {
+    right: -8%;
+    animation: rightFlowerIn 2s ease forwards;
+}
+
+@keyframes leftFlowerIn {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes rightFlowerIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* BIG ENVELOPE */
+
+.envelope {
+    position: absolute;
+    width: 90%;
+    max-width: 750px;
+    height: 55vh;
+    object-fit: contain;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    z-index: 2;
+    animation: envelopeUp 2s ease 2s forwards;
+}
+
+@keyframes envelopeUp {
+    from {
+        bottom: -60%;
+        opacity: 0;
+    }
+    to {
+        bottom: 15%;
+        opacity: 1;
+    }
+}
+
+/* FIRST PAGE BUTTON */
+
+.tapText {
+    position: absolute;
+    bottom: 5%;
+    z-index: 3;
+    opacity: 0;
+    animation: buttonShow 1s ease 4s forwards,
+               pulse 1.2s infinite 5s;
+}
+
+@keyframes buttonShow {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* PAGE 2 - OPENING VIDEO */
+
+.openVideo {
+    width: min(92%, 700px);
+    max-height: 65vh;
+    object-fit: contain;
+    background: transparent;
+}
+
+/* PAGE 3 - BIGGER PHOTOS */
+
+.photoGallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.photoGallery img {
+    width: 31%;
+    max-width: 320px;
+    height: min(58vh, 480px);
+    object-fit: contain;
+    background: transparent;
+    opacity: 0;
+    animation: photoShow 1s forwards;
+}
+
+.photoGallery img:nth-child(1) {
+    animation-delay: 0.5s;
+}
+
+.photoGallery img:nth-child(2) {
+    animation-delay: 1.5s;
+}
+
+.photoGallery img:nth-child(3) {
+    animation-delay: 2.5s;
+}
+
+@keyframes photoShow {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* PAGE 4 - COMPRESSED SONG VIDEO */
+
+.songVideo {
+    width: min(92%, 700px);
+    max-height: 60vh;
+    object-fit: contain;
+    background: transparent;
+}
+
+/* PAGE 5 - BIGGER PHOTO AND LETTER */
+
+.letterArea {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.finalPhoto {
+    width: 48%;
+    max-width: 500px;
+    max-height: 75vh;
+    object-fit: contain;
+    background: transparent;
+}
+
+.letter {
+    width: 52%;
+    text-align: left;
+    font-size: clamp(13px, 2.2vw, 19px);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    text-shadow: 0 1px 5px #555;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    .flower {
+        width: 72%;
+        height: 65vh;
+        top: 10%;
+    }
+
+    .leftFlower {
+        left: -13%;
+    }
+
+    .rightFlower {
+        right: -13%;
+    }
+
+    .envelope {
+        width: 105%;
+        height: 48vh;
+        bottom: 17%;
+    }
+
+    .photoGallery {
+        gap: 5px;
+    }
+
+    .photoGallery img {
+        width: 31%;
+        height: 43vh;
+    }
+
+    .letterArea {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .finalPhoto {
+        width: 82%;
+        max-height: 43vh;
+    }
+
+    .letter {
+        width: 95%;
+        font-size: 14px;
+    }
+
+    button {
+        font-size: 17px;
+        padding: 11px 27px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="page1">
+
+    <img src="flower-left.png"
+         class="flower leftFlower"
+         alt="Left flower">
+
+    <img src="flower-right.png"
+         class="flower rightFlower"
+         alt="Right flower">
+
+    <img src="envelope.png"
+         class="envelope"
+         alt="Envelope">
+
+    <button class="tapText" onclick="goToPage(2)">
+        💌 Tap to open 💌
+    </button>
+
+</section>
+
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+
+    <h1>HAPPY ANNIVERSARY<br>DIDI & VENA ❤️</h1>
+
+    <video class="openVideo"
+           id="openingVideo"
+           autoplay
+           muted
+           playsinline
+           controls>
+
+        <source src="envelope-open.webm" type="video/webm">
+
+    </video>
+
+    <button onclick="goToPage(3)">
+        Continue ❤️
+    </button>
+
+</section>
+
+
+<!-- PAGE 3 -->
+
+<section class="page" id="page3">
+
+    <h1>Beautiful Memories ❤️</h1>
+
+    <div class="photoGallery">
+
+        <img src="photo1.png" alt="Photo 1">
+
+        <img src="photo2.png" alt="Photo 2">
+
+        <img src="photo3.png" alt="Photo 3">
+
+    </div>
+
+    <button onclick="goToPage(4)">
+        Continue 💗
+    </button>
+
+</section>
+
+
+<!-- PAGE 4 -->
+
+<section class="page" id="page4">
+
+    <h1>A Song For You 🎶</h1>
+
+    <video class="songVideo"
+           id="songVideo"
+           playsinline
+           controls
+           preload="metadata">
+
+        <source src="song-small.mp4" type="video/mp4">
+
+    </video>
+
+    <button onclick="playSong()">
+        🎵 Tap to play 🎵
+    </button>
+
+    <button onclick="goToPage(5)">
+        Continue ❤️
+    </button>
+
+</section>
+
+
+<!-- PAGE 5 -->
+
+<section class="page" id="page5">
+
+    <div class="letterArea">
+
+        <img src="final-photo.png" class="finalPhoto">
+
+        <div class="letter" id="letter"></div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function goToPage(pageNumber) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + pageNumber)
+        .classList.add("active");
+
+    if (pageNumber === 2) {
+        const video = document.getElementById("openingVideo");
+        video.currentTime = 0;
+        video.play().catch(() => {});
+    }
+
+    if (pageNumber !== 2) {
+        document.getElementById("openingVideo").pause();
+    }
+
+    if (pageNumber !== 4) {
+        document.getElementById("songVideo").pause();
+    }
+
+    if (pageNumber === 5) {
+        startLetter();
+    }
+}
+
+/* SONG PLAY */
+
+function playSong() {
+    const song = document.getElementById("songVideo");
+    song.play();
+}
+
+/* LETTER TYPING ANIMATION */
+
+const message = `Happy Anniversary Didi & vena ❤️🥹🫶🏻
+
+Aap dono ki jodi hamesha aise hi salamat rahe, aapke beech pyaar, khushiyan aur ek-dusre ka saath kabhi kam na ho. 🧿❤️ Zindagi ke har mod par aap dono ek-dusre ka haath thaame rahein aur har din ek nayi khushi lekar aaye.
+
+Bhagwan aap dono ko hamesha khush rakhe, aapki jodi ko kisi ki nazar na lage aur aap dono ki zindagi pyaar se bhari rahe. 🥰
+
+Love you both so much! Happy Anniversary! 💐❤️`;
+
+let typingTimer;
+
+function startLetter() {
+
+    clearInterval(typingTimer);
+
+    const letter = document.getElementById("letter");
+    letter.textContent = "";
+
+    let i = 0;
+
+    typingTimer = setInterval(() => {
+
+        if (i < message.length) {
+            letter.textContent += message.charAt(i);
+            i++;
+        } else {
+            clearInterval(typingTimer);
+        }
+
+    }, 35);
+}
+
+</script>
+
+</body>
+</html>
